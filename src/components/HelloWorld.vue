@@ -17,7 +17,7 @@ function autoWrap(text, maxLen) {
   return text.replace(new RegExp(`(.{${maxLen}})`, 'g'), '$1\n');
 }
 const lv1 = ['Finger','Clearing','Maker','Broker','User','Agent'];
-const lv2 = ['AdminApi融合','AppApi融合','WebApi融合','Socket网关'];
+const lv2 = ['AdminApi融合','AppApi融合','WebApi融合','Socket网关','TradeApi融合','SystemApi融合'];
 const lv1x = 100
 const lv2x = 500
 const lv3x = 900
