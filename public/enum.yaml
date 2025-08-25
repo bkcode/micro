@@ -1,14 +1,266 @@
+通用:
+  UseStatus:
+    Enable: 启用
+    Disable: 停用
+
+
+SystemApi融合:
 通信体系:
-安全系统:
-用户系统:
+  WebSocketActionType:
+    - 链接成功
+    - 保持心跳
+    - 链接失败
+    - 行情消息
+    - 订单消息
+    - 账户消息
+    - 社交消息
+    - 管理后台系统消息
+    - App系统消息
+    - 客服消息
+  MarketDataMessageType:
+    - 行情数据
+    - K线数据
+    - 深度K线数据
+    - 市场订单池
+  OrderMessageType:
+    - 建仓成功
+    - 建仓失败
+    - 平仓成功
+    - 强行平仓
+    - 浮动盈亏
+  AccountMessageType:
+    - 账户状态更变
+    - 开户审核通知
+    - 重新登入
+    - 钱包金额更变
+  SystemMessageType:
+    - 注册成功
+    - 开户成功
+    - 开户补充材料
+    - 更改密码
+    - 账号安全通知
+    - 交易成功
+    - 交易失敗
+    - 保证金不足通知
+    - 强制平仓通知
+    - 交易风险提示
+    - 入金成功
+    - 入金失败
+    - 出金成功
+    - 出金失败
+    - 跟随提醒
+    - 留言提醒
+    - 网页
+    - 平仓成功
+  SocialMessageType:
+    - 申请友好
+    - 申请友好通过
+    - 创建聊天
+    - 创建群聊
+    - 申请加入群聊
+    - 申请加入群聊通过
+    - 聊天消息
+  ChatMessageType:
+    - 正在输入
+    - 图片消息
+    - 文本消息
+    - 音频消息
+    - 视频消息
+    - 个人名片
+    - 群聊名片
+    - 文件消息
+    - 退出聊天
+    - 踢出聊天
+    - 进入聊天
+  AgentMessageType:
+    - 创建工单
+    - 聊天消息
+  AgentChatMessageType:
+    - 坐席繁忙
+    - 人工客服进入
+    - 正在输入
+    - 图片消息
+    - 文本消息
+    - 音频消息
+    - 视频消息
+    - 客户退出聊天
+    - 转接到新客服
+  EmailTplType:
+    - 交易商申请入驻
+    - 商户账户审核成功
+    - 商户账户审核失败
+    - 商户重置密码
+    - 订阅功能续约通知
+    - 订阅功能审核通知
+    - 删除商户通知
+  SMSTplType:
+    - 短信验证码
+Auth:
+  ValidCodeType:
+    - 短信验证码
+    - 邮箱验证码
+    - 图片验证码
+UMS:
+  UserType:
+    Admin:
+      - 超级管理员
+      - FN
+    Cleaner:
+      - 结算机构
+      - CL
+    Maker:
+      - 交易商
+      - MM
+    Broker:
+      - 中介商
+      - BC
+    User:
+      - 终端
+      - US
+    Analyst:
+      - 分析师
+      - AN
+    Employee:
+      - 员工
+      - EM
+    Developer:
+      - 开发者
+      - DE
+    DataSupport:
+      - 数据源
+      - DS
+  UserStatus:
+    UnderReview: 审核中
+    Normal: 正常
+    CancelAccount: 已注销
+
 功能订阅:
+  FeatureType:
+    - 商户
+    - 用户
+    - 开发者
+    - 数据源
 市场行情:
+  MarketType:
+    - forex
+    - spot
+    - crypto
+    - stock
+    - etf
+    - fund
+    - indices
+  KLineTimeType:
+    - realTime
+    - oneMinute
+    - fiveMinute
+    - fifteenMinute
+    - thirtyMinute
+    - oneHour
+    - twoHour
+    - fortHour
+    - oneDay
+    - oneWeek
+    - oneMonth
+    - oneYear
 交易系统:
+  OrderType:
+    - 买入
+    - 卖出
+  OrderStatus:
+    - 持仓
+    - 平仓
+
 资金系统:
+  PaymentType:
+    - 电汇
+    - 银行
+    - ApplePay
+    - GooglePay
+  CoinType:
+    - usd
+    - usdt
+  WalletType:
+    Account: 资产钱包
+    Financing: 配资钱包
+    Funding: 资金钱包
+    Marketing: 营销活动钱包
+  TransferType:
+    Withdraw: 入金
+    Deposit: 出金
+    TransferIn: 转入
+    TransferOut: 转出
+    FinancingUsage: 抵资占用
+    FinancingBack: 抵资赎回
+    FinancingInterest: 抵资利息
+    FundingUsage: 投资占用
+    FundingBack: 投资赎回
+    FundingInterest: 投资利息
+    MarginUsage: 保证金占用
+    MarginBack: 保证金退回
+    HandlingFee: 手续费
+    OrderInterest: 仓息
+    Profit: 盈利
+    Lose: 亏损
+
+
 社交系统:
+
 统计系统:
+  StaticTimePeriod:
+    - 日
+    - 周
+    - 月
+
 客服系统:
+  AgentStatus:
+    - 在线
+    - 离线
+    - 繁忙
 营销系统:
+  MissionType:
+    - 邀请任务
+    - 交易任务
 审核体系:
-设置体系:
+  AuditType:
+    - 商户审核
+    - 出入金审核
+    - 用户审核
+    - 订阅审核
+  AuditStatus:
+    - 待审核
+    - 一审通过
+    - 一审失败
+    - 二审通过
+    - 二审失败
+    - 审核失败
+    - 审核通过
+配置中心:
+  SystemConfigKey:
+    - 清算费率
+    - APP下载配置
+    - 抵资配置
+  MerchantConfigKey:
+    - 支持市场
+    - 爆仓阈值
+    - 手续费
+    - 杠杆
+    - 仓息
+    - 交易商撮合
+    - 用户撮合
+  UserConfigKey:
+    - 公开邮件
+    - 公开交易历史
+    - 好友验证
+    - 添加好友
+    - 搜索朋友
+    - 语言
+    - 登入通知
+    - 焦点价格通知
+    - 交易通知
+    - 接收广告
+
 通用功能:
+  FileType:
+    Image: 图片
+    Video: 视频
+    Audio: 音频
