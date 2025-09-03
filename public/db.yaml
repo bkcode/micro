@@ -1,5 +1,5 @@
-SystemApi融合:
-  管理员信息表:
+SystemApi融合.finger_system:
+  管理员信息表.user:
     id:
       - ID
       - bigint
@@ -17,26 +17,98 @@ SystemApi融合:
       - char(32)
     last_login_ip:
       - 最后一次登入IP
-      - varchar(15)
+      - varchar(16)
+      - null
     last_login_time:
       - 最后一次登入时间
       - datetime
-通信体系:
-  聊天记录表:
-    - ID
-    - 房间ID
-    - 消息类型
-    - 发送者
-    - 消息内容
-    - 发送时间
-    - 阅读人数
-    - 房间人数
-  聊天室信息表:
-  聊天室人员表:
-  聊天室聊天记录:
+      - null
+通信体系.finger_message:
+  聊天室信息表.room:
+    id:
+      - ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    host_id:
+      - 房间创建者
+      - bigint
+    master_id:
+      - 房主
+      - bigint
+    name:
+      - 房间名称
+      - varchar(120)
+    img:
+      - 房间图片
+      - varchar(200)
+    notice:
+      - 房间公告
+      - text
+      - null
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  聊天记录表.chat_record:
+    id:
+      - ID
+      - bigint
+    room_id:
+      - 房间ID
+      - bigint
+    type:
+      - 消息类型
+      - tinyint
+    sender_id:
+      - 发送者
+      - bigint
+    context:
+      - 消息内容
+      - longtext
+    gmt_send:
+      - 发送时间
+      - datetime
+    reader_count:
+      - 阅读人数
+      - int
+      - 0
+    people_count:
+      - 房间人数
+      - int
+      - 0
+  聊天室人员表.room_people:
+    id:
+      - ID
+      - bigint
+    room_id:
+      - 聊天室ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    config:
+      - 聊天室设置
+      - text
+      - null
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
 
-Auth:
-  登入记录表:
+Auth.finger_auth:
+  登入记录表.login_info:
     user_id:
       - 用户ID
       - bigint
@@ -51,218 +123,1625 @@ Auth:
       - varchar(120)
     login_time:
       - 登入时间
+      - datetime
     login_ip:
-      - 登入
-UMS:
-  商户信息表:
-    - ID
-    - 结算机构ID
-    - 交易商ID
-    - 中介商ID
-    - 上级ID
-    - 用户类型
-    - 商户编号
-    - 密码
-    - 头像/公司LOGO
-    - 邮箱
-    - 状态
-    - 联系人手机号
-    - 联系人名称
-    - 删除时间
-    - 创建时间
-    - 修改时间
-    - 官方网站
-    - 名称/公司简称
-  商户公司信息表:
-    - ID
-    - 商户ID
-    - 公司全称
-    - 公司类型
-    - 簡介
-    - 国家
-    - 城市
-    - 郵編
-    - 地區
-    - 詳細地址
-    - 認證信息
-    - 身份證號碼
-    - 身份證照片
-    - 執照號碼
-    - 執照照片
-    - 稅務編號
-    - 稅務證明照片
-    - 公司營業執照
-    - 反洗錢 (AML)
+      - 登入IP
+      - varchar(16)
+UMS.finger_ums:
+  商户信息表.merchant_info:
+    id:
+      - ID
+      - bigint
+    cl_id:
+      - 结算机构ID
+      - bigint
+      - 0
+    mm_id:
+      - 交易商ID
+      - bigint
+      - 0
+    bc_id:
+      - 中介商ID
+      - bigint
+      - 0
+    type:
+      - 商户类型
+      - int
+    number:
+      - 商户编号
+      - varchar(50)
+    password:
+      - 密码
+      - char(32)
+    logo:
+      - 头像/公司LOGO
+      - varchar(200)
+    email:
+      - 邮箱
+      - varchar(80)
+    status:
+      - 状态
+      - tinyint
+    mobile:
+      - 联系人手机号
+      - varchar(40)
+      - null
+    contact_name:
+      - 联系人名称
+      - varchar(56)
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    web_side:
+      - 官方网站
+      - varchar(255)
+      - null
+    short_name:
+      - 名称/公司简称
+      - varchar(56)
+  商户公司信息表.company_info:
+    id:
+      - ID
+      - bigint
+    m_id:
+      - 商户ID
+      - bigint
+    name:
+      - 公司全称
+      - varchar(255)
+    companyType:
+      - 公司类型
+      - int
+    desc:
+      - 簡介
+      - text
+      - null
+    country:
+      - 国家
+      - int
+    city:
+      - 城市
+      - int
+    zipcode:
+      - 郵編
+      - varchar(20)
+    district:
+      - 地區
+      - varchar(56)
+    address:
+      - 詳細地址
+      - varchar(255)
+    id_number:
+      - 身份證號碼
+      - varchar(120)
+    id_img:
+      - 身份證照片
+      - varchar(200)
+    license_number:
+      - 執照號碼
+      - varchar(120)
+    license_img:
+      - 執照照片
+      - varchar(200)
+    tax_number:
+      - 稅務編號
+      - varchar(120)
+    tax_img:
+      - 稅務證明照片
+      - varchar(200)
+    cert_img:
+      - 公司營業執照
+      - varchar(200)
+    aml:
+      - 反洗錢 (AML)
+      - varchar(200)
 
-  员工角色表:
-    - ID
-    - 商户ID
-    - 角色名称
-    - 状态
-    - 简介
-    - 创建时间
-    - 修改时间
-    - 删除时间
-  角色权限表:
-    - ID
-    - 角色ID
-    - 权限值
-  商户操作日志表:
-    - ID
-    - 商户ID
-    - 请求地址
-    - 请求参数
-    - 错误响应
-    - 创建时间
-  用户信息表:
-    - ID
-    - 短ID
-    - 结算机构ID
-    - 交易商ID
-    - 中介商ID
-    - 上级ID
-    - 名称
-    - 头像
-    - 手机号
-    - 邮箱
-    - 登入密码
-    - 状态
-    - 背景
-    - 简介
-    - 是否绑定银行卡
-    - 是否开户
-    - 是否领航员
-    - 创建时间
-    - 修改时间
-    - 删除时间（注销时间）
+  员工角色表.role_info:
+    id:
+      - ID
+      - bigint
+    m_id:
+      - 商户ID
+      - bigint
+    name:
+      - 角色名称
+      - varchar(120)
+    status:
+      - 状态
+      - tinyint
+    desc:
+      - 简介
+      - varchar(255)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+  角色权限表.role_permission:
+    id:
+      - ID
+      - bigint
+    role_id:
+      - 角色ID
+      - bigint
+    permission_code:
+      - 权限code
+      - int(5)
+  商户操作日志表.merchant_log:
+    id:
+      - ID
+      - bigint
+    m_id:
+      - 商户ID
+      - bigint
+    uri:
+      - 请求地址
+      - varchar(255)
+    request:
+      - 请求参数
+      - varchar(255)
+    response:
+      - 错误响应
+      - varchar(255)
+    gmt_create:
+      - 创建时间
+      - datetime
+  用户信息表.user_info:
+    id:
+      - ID
+      - bigint
+    short_id:
+      - 短ID
+      - varchar(48)
+    cl_id:
+      - 结算机构ID
+      - bigint
+    mm_id:
+      - 交易商ID
+      - bigint
+    bc_id:
+      - 中介商ID
+      - bigint
+      - 0
+    p_id:
+      - 上级ID
+      - bigint
+      - 0
+    nickname:
+      - 名称
+      - varchar(120)
+    avatar:
+      - 头像
+      - varchar(200)
+    mobile:
+      - 手机号
+      - varchar(48)
+      - null
+    email:
+      - 邮箱
+      - varchar(120)
+      - null
+    password:
+      - 登入密码
+      - char(32)
+    status:
+      - 状态
+      - tinyint
+    bg_img:
+      - 背景
+      - varchar(200)
+      - null
+    desc:
+      - 简介
+      - text
+      - null
+    bind_bank:
+      - 是否绑定银行卡
+      - tinyint
+      - 0
+    open_pilot:
+      - 是否领航员
+      - tinyint
+      - 0
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime（注销时间）
 
-  用户开户信息表:
-    - ID
-    - 用户ID
-    - 郵編
-    - 地區
-    - 詳細地址
-    - 年度收入（美元）
-    - 淨流動資產
-    - 淨資產
-    - 就業狀態
-    - 所屬行業
-    - 工作職位
-    - 是否為金融從業人員
-    - 從事金融行業的公司名稱
-    - 工作描述
-    - 名字
-    - 姓氏
-    - 性別
-    - 生日
-    - 稅務編號
-    - 交易經驗
-    - 交易年限
-    - 每年交易筆數
-    - 證件類型
-    - 證件頒發國家
-    - 證件號碼
-    - 證件照片
-    - 地址證明類型
-    - 地址證明照片
-    - 创建时间
-  用户领航员信息表:
-    - ID
-    - 用户ID
-    - 简介
-    - 收益分享率
-    - 创建时间
-  用户关注表:
-    - ID
-    - 类型：用户关注，领航员关注
-    - 关注者ID
-    - 粉丝ID
-    - 状态
-    - 创建时间
-    - 修改时间
-功能订阅:
-  功能权限表:
-    - ID
-    - 名称
-    - 简介
-    - 权限值
-  订阅套餐表:
-    - ID
-    - 名称
-    - 类型
-    - 价格
-    - 简介
-    - 状态
-    - 创建时间
-    - 修改时间
-    - 删除时间
-  套餐权限表:
-    - ID
-    - 套餐ID
-    - 权限ID
-  套餐订单表:
-    - ID
-    - 商户ID
-    - 套餐ID
-    - 支付方式
-    -
-    - 开始时间
-    - 结束时间
-    - 创建时间
-    -
-  套餐订单权限表:
-  订阅者详情表:
-市场行情:
-  ticker信息表:
-  财经日历表:
-  新闻信息表:
+  用户开户信息表.user_account:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    zipcode:
+      - 郵編
+      - varchar(20)
+    district:
+      - 地區
+      - varchar(56)
+      - null
+    address:
+      - 詳細地址
+      - varchar(255)
+      - null
+    annual_income:
+      - 年度收入（美元）
+      - int
+    net_current_assets:
+      - 淨流動資產
+      - int
+    net_assets:
+      - 淨資產
+      - int
+    job_status:
+      - 就業狀態
+      - int
+    job_industry:
+      - 所屬行業
+      - int
+    job_position:
+      - 工作職位
+      - int
+    is_shareholder:
+      - 是否為金融從業人員
+      - tinyint
+      - 0
+    holder_code:
+      - 從事金融行業的公司名稱
+      - varchar(255)
+      - null
+    job_desc:
+      - 工作描述
+      - text
+      - null
+    first_name:
+      - 名字
+      - varchar(48)
+    last_name:
+      - 姓氏
+      - varchar(48)
+    gender:
+      - 性別
+      - int
+    birthday:
+      - 生日
+      - datetime
+    tax_number:
+      - 稅務編號
+      - varchar(120)
+    margin_exp_knowledge:
+      - 交易經驗
+      - int
+    margin_exp_year:
+      - 交易年限
+      - int
+    margin_exp_trading_volume:
+      - 每年交易筆數
+      - int
+    id_type:
+      - 證件類型
+      - int
+    id_country:
+      - 證件頒發國家
+      - int
+    id_number:
+      - 證件號碼
+      - int
+    id_img:
+      - 證件照片
+      - varchar(200)
+    address_type:
+      - 地址證明類型
+      - int
+    address_img:
+      - 地址證明照片
+      - varchar(200)
+    gmt_create:
+      - 创建时间
+      - datetime
+  用户领航员信息表.pilot:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    desc:
+      - 简介
+      - text
+    sharing_rate:
+      - 收益分享率
+      - int(5)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  用户关注表.user_follow:
+    id:
+      - ID
+      - bigint
+    type:
+      - 类型：用户关注，领航员关注
+      - tinyint
+    user_id:
+      - 关注者ID
+      - bigint
+    fans_id:
+      - 粉丝ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  审核记录表.audit_log:
+    id:
+      - ID
+      - bigint
+    user_type:
+      - 用户类型
+      - tinyint
+    user_id:
+      - 用户ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    desc:
+      - 备注
+      - varchar(255)
+      - null
+    data:
+      - 其他数据
+      - text
+      - null
+    reviewer_type:
+      - 审核人类型
+      - tinyint
+    reviewer_id:
+      - 审核人
+      - bigint
+    gmt_create:
+      - 创建时间
+      - datetime
+功能订阅.finger_sub:
+  订阅套餐表.sub_info:
+    id:
+      - ID
+      - bigint
+    name:
+      - 名称
+      - varchar(48)
+    name_code:
+      - 名称代码
+      - varchar(20)
+    type:
+      - 类型
+      - tinyint
+    price:
+      - 价格
+      - varchar(20)
+    discount:
+      - 折扣
+      - varchar(8)
+    desc:
+      - 简介
+      - varchar(255)
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+  套餐权限表.sub_permission:
+    id:
+      - ID
+      - bigint
+    sub_id:
+      - 套餐ID
+      - bigint
+    permission_code:
+      - 权限code
+      - int(5)
+  套餐订单表.order:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    sub_id:
+      - 套餐ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    pay_status:
+      - 支付状态
+      - tinyint
+    amount:
+      - 订单金额
+      - decimal(20,8)
+    gmt_start:
+      - 开始时间
+      - datetime
+    gmt_end:
+      - 结束时间
+      - datetime
+    gmt_create:
+      - 创建时间
+      - datetime
+  套餐支付记录.pay_record:
+    id:
+      - ID
+      - bigint
+    order_id:
+      - 订单ID
+      - bigint
+    payment_type:
+      - 支付方式
+      - tinyint
+    amount:
+      - 支付金额
+      - decimal(20,8)
+    status:
+      - 支付状态
+      - tinyint
+    proof:
+      - 支付凭证
+      - varchar(255)
+    gmt_create:
+      - 创建时间
+      - datetime
+  套餐订单权限表.order_permission:
+    id:
+      - ID
+      - bigint
+    order_id:
+      - 订单ID
+      - bigint
+    permission_code:
+      - 权限code
+      - int(5)
+市场行情.finger_market:
+  ticker信息表.ticker_info:
+    id:
+      - ID
+      - bigint
+    ticker:
+      - ticker
+      - varchar(48)
+    symbol:
+      - 代号
+      - varchar(48)
+    name:
+      - 名称
+      - varchar(20)
+    full_name:
+      - 完整名称
+      - varchar(120)
+    logo:
+      - logo 用,分割
+      - text
+    market:
+      - 市场
+      - varchar(20)
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+
+  财务日历表.economic_calendar:
+    id:
+      - ID
+      - bigint
+    date:
+      - 日期
+      - date
+    country:
+      - 国家
+      - varchar(48)
+    level:
+      - 级别
+      - int
+    name:
+      - 名称
+      - varchar(120)
+    value:
+      - 值
+      - varchar(48)
+    forecast_value:
+      - 预测值
+      - varchar(48)
+    previous_value:
+      - 上一次值
+      - varchar(48)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  经济日历表.financial_calendar:
+    id:
+      - ID
+      - bigint
+    date:
+      - 日期
+      - date
+    country:
+      - 国家
+      - varchar(48)
+    name:
+      - 名称
+      - varchar(120)
+    logo:
+      - logo
+      - varchar(200)
+    value:
+      - 值
+      - varchar(48)
+    earnings:
+      - 收益
+      - varchar(48)
+    earnings_previous:
+      - 上一次收益
+      - varchar(48)
+    revenue:
+      - 收入
+      - varchar(48)
+    revenue_previous:
+      - 上一次收入
+      - varchar(48)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  新闻信息表.news:
+    id:
+      - ID
+      - bigint
+    tickers:
+      - tickers
+      - text
+    path:
+      - 源链接地址
+      - varchar(255)
+    title:
+      - 标题
+      - varchar(255)
+    description:
+      - 简介
+      - text
+    article_type:
+      - 文章类型
+      - varchar(20)
+    cover_img:
+      - 封面地址
+      - varchar(255)
+    create_by:
+      - 作者
+      - varchar(120)
+    create_avatar:
+      - 作者头像
+      - varchar(255)
+    context:
+      - 内容
+      - text
+    time:
+      - 发布时间
+      - datetime
+    like_count:
+      - 点赞数量
+      - int
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
   kline表:
-  ticker收藏表:
-交易系统:
+  ticker收藏表.ticker_follow:
+    id:
+      - ID
+      - bigint
+    ticker:
+      - Ticker
+      - varchar(48)
+    user_id:
+      - 用户ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+交易系统.finger_trade:
   跟单设置表:
-  订单信息表:
-资金系统:
-  钱包信息表:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    follow_user_id:
+      - 跟单用户ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    amount:
+      - 金额
+      - decimal(20,8)
+      - 0
+    market:
+      - 市场
+      - varchar(20)
+    is_usd:
+      - 币种
+      - tinyint
+    is_buy:
+      - 买入/卖出
+      - tinyint
+    status:
+      - 状态
+      - tinyint
+    gmt_start:
+      - 开始时间
+      - datetime
+    gmt_end:
+      - 结束时间
+      - datetime
+    margin_rate:
+      - 保证金比例
+      - int(5)
+    sharing_rate:
+      - 收益分享率
+      - int(5)
+    wallet_type:
+      - 钱包类型
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+  订单信息表.order:
+    id:
+      - ID
+      - bigint
+    follow_order_id:
+      - 跟单ID
+      - bigint
+      - 0
+    main_order_id:
+      - 主订单ID
+      - bigint
+      - 0
+    is_black:
+      - 是否黑单
+      - tinyint
+      - 0
+    market:
+      - 市场
+      - varchar(20)
+    ticker:
+      - ticker
+      - varchar(48)
+    logo:
+      - logo 用,分割
+      - text
+    full_name:
+      - 完整名称
+      - varchar(120)
+    qty:
+      - 购买数量
+      - int
+    price:
+      - 单价
+      - decimal(20,8)
+    snap_price:
+      -
+      - decimal(20,8)
+    is_buy:
+      - 买入/卖出
+      - tinyint
+    amount:
+      - 总金额
+      - decimal(20,8)
+    status:
+      - 状态
+      - tinyint
+    fee:
+      - 手续费
+      - decimal(20,8)
+    margin_amount:
+      - 保证金金额
+      - decimal(20,8)
+    margin_rate:
+      - 保證金比率
+      - int(5)
+    interest_rate:
+      - 仓息
+      - int(5)
+    common_fee:
+      - 清算费
+      - decimal(20,8)
+    is_throw:
+      - 是否抛单
+      - tinyint
+    user_id:
+      - 用户ID
+      - bigint
+    mm_id:
+      - 交易商ID
+      - bigint
+    bc_id:
+      - 代理商ID
+      - bigint
+      - 0
+    stop_lose:
+      - 止盈
+      - decimal(20,8)
+      - 0
+    stop_profit:
+      - 止损
+      - decimal(20,8)
+      - 0
+    is_usd:
+      - 是否usd
+      - tinyint
+    maximum_lose:
+      - 最高亏损
+      - decimal(20,8)
+      - 0
+    profit:
+      - 平仓盈亏
+      - decimal(20,8)
+    gmt_create:
+      - 建仓时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+    gmt_close:
+      - 平仓时间
+      - datetime
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+资金系统.finger_fund:
+  钱包信息表.wallet_info:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    type:
+      - 钱包类型
+      - tinyint
+    number:
+      - 钱包编号
+      - varchar(48)
+    amount:
+      - 总金额
+      - decimal(20,8)
+    occupied_amount:
+      - 占用金额
+      - decimal(20,8)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  电子钱包地址表.wallet_address:
+    id:
+      - ID
+      - bigint
+    wallet_id:
+      - 钱包ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    address:
+      - 地址
+      - varchar(160)
+    amount:
+      - 金额
+      - decimal(20,8)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
   资金流水表:
-  银行卡信息表:
-  电子钱包地址表:
-  出金电子钱包地址历史表:
-  出入金订单表:
-  抵资订单表:
-  投资订单表:
-  仓息流水表:
-  利息流水表:
-社交系统:
-  文章表:
-  文章评论表:
-  文章点赞表:
-  文章关注表:
-  好友申请记录表:
-  联系人关系表:
-  联系人黑名单表:
+    id:
+      - ID
+      - bigint
+    wallet_id:
+      - 钱包ID
+      - bigint
+    type:
+      - 交易类型
+      - tinyint
+    amount:
+      - 金额
+      - decimal(20,8)
+    before_amount:
+      - 交易钱余额
+      - decimal(20,8)
+    gmt_create:
+      - 创建时间
+      - datetime
+  银行卡信息表.bank_info:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    country:
+      - 国家
+      - int
+    city:
+      - 城市
+      - int
+    bank_name:
+      - 银行名称
+      - varchar(120)
+    address:
+      - 地址
+      - varchar(255)
+    swift_code:
+      - swift_code
+      - varchar(48)
+    account:
+      - 银行账号
+      - varchar(255)
+    holder_name:
+      - 持卡人名称
+      - varchar(48)
+    holder_address:
+      - 持卡人地址
+      - varchar(255)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  出金电子钱包地址历史表.user_crypto_address_history:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    address:
+      - 地址
+      - varchar(160)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  出入金订单表.fund_order:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    wallet_id:
+      - 钱包ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    amount:
+      - 金额
+      - decimal(20,9)
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  出入金审核记录表.audit_log:
+    id:
+      - ID
+      - bigint
+    user_type:
+      - 用户类型
+      - tinyint
+    user_id:
+      - 用户ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    desc:
+      - 备注
+      - varchar(255)
+      - null
+    data:
+      - 其他数据
+      - text
+      - null
+    reviewer_type:
+      - 审核人类型
+      - tinyint
+    reviewer_id:
+      - 审核人
+      - bigint
+    gmt_create:
+      - 创建时间
+      - datetime
+  抵资订单表.mortgage_order:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    is_usd:
+      - 是否usd
+      - tinyint
+    principal_amount:
+      - 本金金额
+      - decimal(20,8)
+    allocation_amount:
+      - 配资金额
+      - decimal(20,8)
+    mortgage_rate:
+      - 抵押比例
+      - int(5)
+    interest_rate:
+      - 利息率
+      - int(5)
+    interest_amount:
+      - 总利息
+      - decimal(20,8)
+    status:
+      - 状态
+      - tinyint
+    gmt_last:
+      - 最后算利时间
+      - datetime
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  投资订单表.investment_order:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint:
+    is_usd:
+      - 是否usd
+      - tinyint
+    amount:
+      - 金额
+      - decimal(20,8)
+    interest_rate:
+      - 利息率
+      - int(5)
+    interest_amount:
+      - 总利息
+      - decimal(20,8)
+    status:
+      - 状态
+      - tinyint
+    gmt_last:
+      - 最后算利时间
+      - datetime
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  利息流水表.interest_record:
+    id:
+      - ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    user_id:
+      - 用户ID
+      - bigint
+    order_id:
+      - 订单ID
+      - bigint
+    interest_rate:
+      - 利息率
+      - int(5)
+    interest_amount:
+      - 总利息
+      - decimal(20,8)
+    gmt_create:
+      - 创建时间
+      - datetime
+社交系统.finger_social:
+  文章表.article:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    context:
+      - 内容
+      - text
+    resource_type:
+      - 配图类型
+      - tinyint
+    resource:
+      - 配图
+      - text
+    review_permission:
+      - 权限类型
+      - tinyint
+    status:
+      - 状态
+      - tinyint
+    reviewer_count:
+      - 浏览量
+      - int
+    like_count:
+      - 点赞量
+      - int
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  文章评论表.article_comment:
+    id:
+      - ID
+      - bigint
+    a_id:
+      - 文章ID
+      - bigint
+    commenter_id:
+      - 评论者ID
+      - bigint
+    context:
+      - 内容
+      - text
+    status:
+      - 状态
+      - tinyint
+    like_count:
+      - 点赞量
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  文章点赞表.like_record:
+    id:
+      - ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    user_id:
+      - 用户ID
+      - bigint
+    target_id:
+      - 关联ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  文章收藏表.article_follow:
+    id:
+      - ID
+      - bigint
+    a_id:
+      - 文章ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  好友申请记录表.friend_application:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    target_id:
+      - 对象用户ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    desc:
+      - 请求备注
+      - varchar(255)
+      - null
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+  联系人关系表.fried:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    fried_id:
+      - 联系人ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  联系人黑名单表.fried_black_list:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    target_id:
+      - 黑名单ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+统计系统.finger_stat:
+  资金统计表.fund:
+    id:
+      - ID
+      - bigint
+    deposit_amount:
+      - 入金金额
+      - decimal(20,8)
+    withdraw_amount:
+      - 出金金额
+      - decimal(20,8)
+    user_id:
+      - 用户ID
+      - bigint
+    bc_id:
+      - 代理商ID
+      - bigint
+      - 0
+    mm_id:
+      - 交易商ID
+      - bigint
+    date:
+      - 统计日期
+      - int(8)
 
-统计系统:
-  资金统计表:
-  订单统计表:
-  用户统计表:
-  ticker统计表:
-  用户行为记录表:
-客服系统:
-  工单信息表:
-  工单接单人员记录表:
-  工单聊天记录表:
-营销系统:
-  活动信息表:
-  活动参与记录表:
-  活动奖励记录表:
-  头衔表:
-  头衔记录表:
-  用户头衔信息表:
-审核体系:
-  审核策略信息表:
-  审核记录表:
-配置中心:
-  配置表:
+  订单统计表.order:
+    id:
+      - ID
+      - bigint
+    order_total:
+      - 订单平仓总数
+      - int
+    interest:
+      - 订单平仓总仓息
+      - decimal(20,8)
+    common_fee:
+      - 订单平仓总清算费
+      - decimal(20,8)
+    fee:
+      - 订单平仓总手续费
+      - decimal(20,8)
+    profit:
+      - 订单平仓总盈利
+      - decimal(20,8)
+    loss:
+      - 订单平仓总亏损
+      - decimal(20,8)
+    is_buy_total:
+      - 订单平仓买入总数
+      - int
+    user_id:
+      - 用户ID
+      - bigint
+    bc_id:
+      - 代理商ID
+      - bigint
+      - 0
+    mm_id:
+      - 交易商ID
+      - bigint
+    date:
+      - 统计日期
+      - int(8)
+  用户统计表.user:
+    id:
+      - ID
+      - bigint
+    register:
+      - 注册人数
+      - int
+    open_account:
+      - 开户人数
+      - int
+    open_pilot:
+      - 申请领航员人数
+      - int
+    bc_id:
+      - 代理商ID
+      - bigint
+      - 0
+    mm_id:
+      - 交易商ID
+      - bigint
+    date:
+      - 统计日期
+      - int(8)
+  ticker统计表.ticker:
+    id:
+      - ID
+      - bigint
+    market:
+      - 市场
+      - varchar(20)
+    ticker:
+      - ticker
+      - varchar(48)
+    view:
+      - 查看次数
+      - int
+    create:
+      - 建仓次数
+      - int
+    close:
+      - 平仓次数
+      - int
+    mm_id:
+      - 交易商ID
+      - bigint
+    date:
+      - 统计日期
+      - int(8)
+#  用户行为记录表:
+#    id:
+#      - ID
+#      - bigint
+#    - 用户ID
+#    - 代理商ID
+#    - 交易商ID
+#    - 统计日期
+客服系统.finger_cus:
+  工单信息表.order:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    mm_id:
+      - 交易商ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  工单接单人员记录表.order_receptionist:
+    id:
+      - ID
+      - bigint
+    order_id:
+      - 工单ID
+      - bigint
+    rec_id:
+      - 接单人ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+营销系统.finger_mkt:
+  活动奖品表.award_info:
+    id:
+      - ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    name:
+      - 名称
+      - varchar(48)
+    code_id:
+      - 奖品ID
+      - bigint
+    qty:
+      - 数量
+      - int
+      - 0
+    price:
+      - 金额
+      - decimal(20,8)
+      - 0
+    issued_qty:
+      - 已发数量
+      - int
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+  活动信息表.activity_info:
+    id:
+      - ID
+      - bigint
+    m_id:
+      - 商户ID
+      - bigint
+    type:
+      - 类型
+      - tinyint
+    title:
+      - 标题
+      - varchar(48)
+    desc:
+      - 简介
+      - varchar(255)
+    banner:
+      - banner
+      - varchar(200)
+    tpl_id:
+      - 宣传模版ID
+      - int
+      - 0
+    rule:
+      - 活动规则
+      - text
+    award_id:
+      - 奖品ID
+      - bigint
+    link_url:
+      - 链接
+      - varchar(255)
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  活动参与记录表.activity_record:
+    id:
+      - ID
+      - bigint
+    a_id:
+      - 活动ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    target:
+      - 完成指标
+      - decimal(20,8)
+    completed:
+      - 已完成指标
+      - decimal(20,8)
+      - 0
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  活动奖励记录表.award_record:
+    id:
+      - ID
+      - bigint
+    a_id:
+      - 活动ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    award_id:
+      - 奖品ID
+      - bigint
+    status:
+      - 状态
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  头衔表.title_info:
+    id:
+      - ID
+      - bigint
+    name:
+      - 名称
+      - varchar(48)
+    icon:
+      - icon
+      - varchar(200)
+    issued_qty:
+      - 已发送数量
+      - int
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+  用户头衔信息表.title_record:
+    id:
+      - ID
+      - bigint
+    user_id:
+      - 用户ID
+      - bigint
+    t_id:
+      - 头衔ID
+      - bigint
+    is_wear:
+      - 是否佩戴
+      - tinyint
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+      - null
+配置中心.finger_config:
+  商户配置表.config:
     id:
       - ID
       - bigint
@@ -279,6 +1758,7 @@ UMS:
       - 存储值
       - text
 通用功能:
+  国家信息表:
   城市信息表:
   预设信息表:
   素材信息表:

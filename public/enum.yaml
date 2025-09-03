@@ -2,183 +2,179 @@
   UseStatus:
     Enable: 启用
     Disable: 停用
-
-
 SystemApi融合:
 通信体系:
   WebSocketActionType:
-    - 链接成功
-    - 保持心跳
-    - 链接失败
-    - 行情消息
-    - 订单消息
-    - 账户消息
-    - 社交消息
-    - 管理后台系统消息
-    - App系统消息
-    - 客服消息
+    Connected: 链接成功
+    Keep: 保持心跳
+    Connect_Fail: 链接失败
+    Market_Data: 行情消息
+    Order: 订单消息
+    Account: 账户消息
+    Social: 社交消息
+    System: 管理后台系统消息
+    AppSystem: App系统消息
+    Agent: 客服消息
   MarketDataMessageType:
-    - 行情数据
-    - K线数据
-    - 深度K线数据
-    - 市场订单池
+    Data: 行情数据
+    Kline: K线数据
+    Depth_Kline: 深度K线数据
+    Order_Poor: 市场订单池
   OrderMessageType:
-    - 建仓成功
-    - 建仓失败
-    - 平仓成功
-    - 强行平仓
-    - 浮动盈亏
+    Create_Success: 建仓成功
+    Create_Fail: 建仓失败
+    Close_Success: 平仓成功
+    Focus_Close: 强行平仓
+    Float: 浮动盈亏
   AccountMessageType:
-    - 账户状态更变
-    - 开户审核通知
-    - 重新登入
-    - 钱包金额更变
+    Status_Change: 账户状态更变
+    ReLogin: 重新登入
+    Wallet_Change: 钱包金额更变
   SystemMessageType:
-    - 注册成功
-    - 开户成功
-    - 开户补充材料
-    - 更改密码
-    - 账号安全通知
-    - 交易成功
-    - 交易失敗
-    - 保证金不足通知
-    - 强制平仓通知
-    - 交易风险提示
-    - 入金成功
-    - 入金失败
-    - 出金成功
-    - 出金失败
-    - 跟随提醒
-    - 留言提醒
-    - 网页
-    - 平仓成功
+    Register_Success: 注册成功
+    Open_Account_Success: 开户成功
+    Open_Account_Supp: 开户补充材料
+    Change_Password: 更改密码
+    Account_Security: 账号安全通知
+    Create_Order_Success: 交易成功
+    Create_Order_Failed: 交易失敗
+    Insufficient_Margin: 保证金不足通知
+    Focus_Close: 强制平仓通知
+    Trade_Rise: 交易风险提示
+    Deposit_Success: 入金成功
+    Deposit_Fail: 入金失败
+    Withdraw_Success: 出金成功
+    Withdraw_Fail: 出金失败
+    Social_Follow: 跟随提醒
+    Social_Comments: 留言提醒
+    Website: 网页
+    Close_Order_Success: 平仓成功
   SocialMessageType:
-    - 申请友好
-    - 申请友好通过
-    - 创建聊天
-    - 创建群聊
-    - 申请加入群聊
-    - 申请加入群聊通过
-    - 聊天消息
+    Apply_Friend: 申请友好
+    Apply_Friend_Success: 申请友好通过
+    Apply_Friend_Fail: 申请友好拒绝
+    Create_Chat: 创建聊天
+    Create_Chat_Group: 创建群聊
+    Apply_Chat_Group: 申请加入群聊
+    Apply_Chat_Group_Success: 申请加入群聊通过
+    Apply_Chat_Group_Fail: 申请加入群聊通过
+    Chat_Msg:  聊天消息
   ChatMessageType:
-    - 正在输入
-    - 图片消息
-    - 文本消息
-    - 音频消息
-    - 视频消息
-    - 个人名片
-    - 群聊名片
-    - 文件消息
-    - 退出聊天
-    - 踢出聊天
-    - 进入聊天
+    Typing: 正在输入
+    Image: 图片消息
+    Text: 文本消息
+    Audio: 音频消息
+    Video: 视频消息
+    User_Card: 个人名片
+    Group_Card: 群聊名片
+    File: 文件消息
+    Quit_Chat: 退出聊天
+    Quit_Group: 退出群聊
+    Tick_Out_Group: 踢出聊天
+    User_Join: 进入聊天
   AgentMessageType:
-    - 创建工单
-    - 聊天消息
+    Create_Order: 创建工单
+    Chat_Msg: 聊天消息
   AgentChatMessageType:
-    - 坐席繁忙
-    - 人工客服进入
-    - 正在输入
-    - 图片消息
-    - 文本消息
-    - 音频消息
-    - 视频消息
-    - 客户退出聊天
-    - 转接到新客服
+    Busy: 坐席繁忙
+    Agent_Join: 人工客服进入
+    Typing: 正在输入
+    Image: 图片消息
+    Text: 文本消息
+    Audio: 音频消息
+    Video: 视频消息
+    User_Quit: 客户退出聊天
+    Transfer_Agent: 转接到新客服w
   EmailTplType:
-    - 交易商申请入驻
-    - 商户账户审核成功
-    - 商户账户审核失败
-    - 商户重置密码
-    - 订阅功能续约通知
-    - 订阅功能审核通知
-    - 删除商户通知
+    Merchant_Register: 交易商申请入驻
+    Merchant_Audit_Success: 商户账户审核成功
+    Merchant_Audit_Fail: 商户账户审核失败
+    Merchant_Reset_Password: 商户重置密码
+    Maker_Sub_Renewal: 交易商订阅功能续约通知
+    Cleaner_Sub_Renewal: 结算机构订阅功能续约通知
+    Developer_Sub_Renewal: 开发者订阅功能续约通知
+    Analyst_Sub_Renewal: 分析师订阅功能续约通知
+    DataSupport_Sub_Renewal: 数据源订阅功能续约通知
+    Sub_Audit_Success: 订阅功能审核成功
+    Sub_Audit_Fail: 订阅功能审核失败
+    Delete_Merchant: 删除商户通知
   SMSTplType:
-    - 短信验证码
+    Captcha: 短信验证码
 Auth:
   ValidCodeType:
-    - 短信验证码
-    - 邮箱验证码
-    - 图片验证码
+    SMS: 短信验证码
+    Email: 邮箱验证码
+    Img: 图片验证码
 UMS:
   UserType:
-    Admin:
-      - 超级管理员
-      - FN
-    Cleaner:
-      - 结算机构
-      - CL
-    Maker:
-      - 交易商
-      - MM
-    Broker:
-      - 中介商
-      - BC
-    User:
-      - 终端
-      - US
-    Analyst:
-      - 分析师
-      - AN
-    Employee:
-      - 员工
-      - EM
-    Developer:
-      - 开发者
-      - DE
-    DataSupport:
-      - 数据源
-      - DS
-  UserStatus:
-    UnderReview: 审核中
+    Admin: 超级管理员
+    Cleaner: 结算机构
+    Maker: 交易商
+    Broker: 中介商
+    User: 终端
+    Analyst: 分析师
+    Employee: 员工
+    Developer: 开发者
+    Data_Support: 数据源
+  MerchantStatus:
+    Under_Review: 待审核
+    First_Approval: 开户一审通过
+    Fail: 审核失败
     Normal: 正常
+  UserStatus:
+    Unopened: 未开户
+    Under_Review: 已申请开户待审核
+    First_Approval: 开户一审通过
+    Open_Fail: 开户失败
+    Opened: 已开户
     CancelAccount: 已注销
 
 功能订阅:
-  FeatureType:
-    - 商户
-    - 用户
-    - 开发者
-    - 数据源
+  FuncSubscriptionType:
+    Cleaner: 结算机构
+    Maker: 交易商
+    Analyst: 分析师
+    Developer: 开发者
+    DataSupport: 数据源
 市场行情:
   MarketType:
-    - forex
-    - spot
-    - crypto
-    - stock
-    - etf
-    - fund
-    - indices
+    Forex: 外汇
+    Spot: 商品
+    Crypto: 电子货币
+    Stock: 股票
+    ETF: ETF
+    Fund: 基金
+    Indices: 指数
   KLineTimeType:
-    - realTime
-    - oneMinute
-    - fiveMinute
-    - fifteenMinute
-    - thirtyMinute
-    - oneHour
-    - twoHour
-    - fortHour
-    - oneDay
-    - oneWeek
-    - oneMonth
-    - oneYear
+    Real_Time: 实时
+    One_Minute: 一分钟
+    Five_Minute: 五分钟
+    Fifteen_Minute: 十五分钟
+    Thirty_Minute: 三十分钟
+    One_Hour: 一小时
+    Two_Hour: 二小时
+    Fort_Hour: 四小时
+    One_Day: 一天
+    One_Week: 一周
+    One_Month: 一个月
+    One_Year: 一年
 交易系统:
   OrderType:
-    - 买入
-    - 卖出
+    Sell: 卖出
+    Buy: 买入
   OrderStatus:
-    - 持仓
-    - 平仓
-
+    Holding: 持仓
+    Close: 平仓
 资金系统:
   PaymentType:
-    - 电汇
-    - 银行
-    - ApplePay
-    - GooglePay
+    Wire: 电汇
+    USDT: 加密货币
+    Credit_Card: 信用卡
+    Apple_Pay: 苹果支付
+    Google_Pay: 谷歌支付
   CoinType:
-    - usd
-    - usdt
+    USDT: usdt
+    USD: usd
   WalletType:
     Account: 资产钱包
     Financing: 配资钱包
@@ -187,78 +183,75 @@ UMS:
   TransferType:
     Withdraw: 入金
     Deposit: 出金
-    TransferIn: 转入
-    TransferOut: 转出
-    FinancingUsage: 抵资占用
-    FinancingBack: 抵资赎回
-    FinancingInterest: 抵资利息
-    FundingUsage: 投资占用
-    FundingBack: 投资赎回
-    FundingInterest: 投资利息
-    MarginUsage: 保证金占用
-    MarginBack: 保证金退回
-    HandlingFee: 手续费
-    OrderInterest: 仓息
+    Transfer_In: 转入
+    Transfer_Out: 转出
+    Financing_Usage: 抵资占用
+    Financing_Back: 抵资赎回
+    Financing_Interest: 抵资利息
+    Funding_Usage: 投资占用
+    Funding_Back: 投资赎回
+    Funding_Interest: 投资利息
+    Margin_Usage: 保证金占用
+    Margin_Back: 保证金退回
+    Handling_Fee: 手续费
+    Order_Interest: 仓息
     Profit: 盈利
     Lose: 亏损
-
-
+  FundOrderStatus:
+    Pending: 待审核
+    First_Approval: 开户一审通过
+    Fail: 审核失败
+    Approval: 通过
 社交系统:
 
 统计系统:
   StaticTimePeriod:
-    - 日
-    - 周
-    - 月
+    Day: 日
+    Week: 周
+    Month: 月
 
 客服系统:
   AgentStatus:
-    - 在线
-    - 离线
-    - 繁忙
+    Online: 在线
+    Offline: 离线
+    Busy: 繁忙
 营销系统:
-  MissionType:
-    - 邀请任务
-    - 交易任务
+  MarketingActivityType:
+    Invite: 邀请任务
+    Trade: 交易任务
 审核体系:
-  AuditType:
-    - 商户审核
-    - 出入金审核
-    - 用户审核
-    - 订阅审核
   AuditStatus:
-    - 待审核
-    - 一审通过
-    - 一审失败
-    - 二审通过
-    - 二审失败
-    - 审核失败
-    - 审核通过
+    Pending: 待审核
+    One_Success: 一审通过
+    One_Fail: 一审失败
+    Two_Success: 二审通过
+    Two_Fail: 二审失败
+    Fail: 审核失败
+    Success: 审核通过
 配置中心:
   SystemConfigKey:
-    - 清算费率
-    - APP下载配置
-    - 抵资配置
+    Common_Rate: 清算费率
+    App_Download: APP下载配置
+    Mortgage_rate: 抵押配置
   MerchantConfigKey:
-    - 支持市场
-    - 爆仓阈值
-    - 手续费
-    - 杠杆
-    - 仓息
-    - 交易商撮合
-    - 用户撮合
+    Supper_Market: 支持市场
+    Margin_Call: 爆仓阈值
+    Fee: 手续费
+    Margin_Rate: 杠杆
+    Interest: 仓息
+    Maker_Accept_Order: 交易商撮合
+    User_Accept_Order: 用户撮合
   UserConfigKey:
-    - 公开邮件
-    - 公开交易历史
-    - 好友验证
-    - 添加好友
-    - 搜索朋友
-    - 语言
-    - 登入通知
-    - 焦点价格通知
-    - 交易通知
-    - 接收广告
-
+    Public_Email: 公开邮件
+    Public_Trade_History: 公开交易历史
+    Friend_Verification: 好友验证
+    Allow_Apply_Friends: 添加好友
+    Allow_Search_Friends: 搜索朋友
+    Language: 语言
+    Allow_Login_Notice: 登入通知
+    Allow_Focus_Price_Notice: 焦点价格通知
+    Allow_Trade_Notice: 交易通知
+    Allow_AD: 接收广告
 通用功能:
   FileType:
     Image: 图片
