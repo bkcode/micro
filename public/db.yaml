@@ -554,6 +554,9 @@ UMS.finger_ums:
     status:
       - 状态
       - tinyint
+    expire:
+      - 有效期
+      - int
     gmt_create:
       - 创建时间
       - datetime

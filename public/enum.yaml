@@ -1,10 +1,21 @@
 通用:
-  UseStatus:
+  UseStatus.使用状态:
     Enable: 启用
     Disable: 停用
+  Gender.性别:
+    Unknown: 位置
+    Male: 男
+    Female: 女
 SystemApi融合:
+  AdminPermissionCode.超管权限:
+  CleanerPermissionCode.结算结构权限:
+  MakerPermissionCode.交易商权限:
+  BrokerPermissionCode.中介商权限:
+  Data_SupportPermissionCode.数据源权限:
+  DeveloperPermissionCode.开发者权限:
+  AnalystPermissionCode.分析师权限:
 通信体系:
-  WebSocketActionType:
+  WebSocketActionType.ws交互动作.类型:
     Connected: 链接成功
     Keep: 保持心跳
     Connect_Fail: 链接失败
@@ -15,22 +26,22 @@ SystemApi融合:
     System: 管理后台系统消息
     AppSystem: App系统消息
     Agent: 客服消息
-  MarketDataMessageType:
+  MarketDataMessageType.行情数据消息类型:
     Data: 行情数据
     Kline: K线数据
     Depth_Kline: 深度K线数据
     Order_Poor: 市场订单池
-  OrderMessageType:
+  OrderMessageType.订单消息类型:
     Create_Success: 建仓成功
     Create_Fail: 建仓失败
     Close_Success: 平仓成功
     Focus_Close: 强行平仓
     Float: 浮动盈亏
-  AccountMessageType:
+  AccountMessageType.账户消息类型:
     Status_Change: 账户状态更变
     ReLogin: 重新登入
     Wallet_Change: 钱包金额更变
-  SystemMessageType:
+  SystemMessageType.系统消息类型:
     Register_Success: 注册成功
     Open_Account_Success: 开户成功
     Open_Account_Supp: 开户补充材料
@@ -49,7 +60,7 @@ SystemApi融合:
     Social_Comments: 留言提醒
     Website: 网页
     Close_Order_Success: 平仓成功
-  SocialMessageType:
+  SocialMessageType.社交消息类型:
     Apply_Friend: 申请友好
     Apply_Friend_Success: 申请友好通过
     Apply_Friend_Fail: 申请友好拒绝
@@ -59,7 +70,7 @@ SystemApi融合:
     Apply_Chat_Group_Success: 申请加入群聊通过
     Apply_Chat_Group_Fail: 申请加入群聊通过
     Chat_Msg:  聊天消息
-  ChatMessageType:
+  ChatMessageType.聊天消息类型:
     Typing: 正在输入
     Image: 图片消息
     Text: 文本消息
@@ -72,10 +83,10 @@ SystemApi融合:
     Quit_Group: 退出群聊
     Tick_Out_Group: 踢出聊天
     User_Join: 进入聊天
-  AgentMessageType:
+  AgentMessageType.客服消息类型:
     Create_Order: 创建工单
     Chat_Msg: 聊天消息
-  AgentChatMessageType:
+  AgentChatMessageType.客服聊天消息类型:
     Busy: 坐席繁忙
     Agent_Join: 人工客服进入
     Typing: 正在输入
@@ -85,7 +96,7 @@ SystemApi融合:
     Video: 视频消息
     User_Quit: 客户退出聊天
     Transfer_Agent: 转接到新客服w
-  EmailTplType:
+  EmailTpl.邮箱模版:
     Merchant_Register: 交易商申请入驻
     Merchant_Audit_Success: 商户账户审核成功
     Merchant_Audit_Fail: 商户账户审核失败
@@ -98,15 +109,15 @@ SystemApi融合:
     Sub_Audit_Success: 订阅功能审核成功
     Sub_Audit_Fail: 订阅功能审核失败
     Delete_Merchant: 删除商户通知
-  SMSTplType:
+  SMSTpl.短信模版:
     Captcha: 短信验证码
 Auth:
-  ValidCodeType:
+  ValidCodeType.验证码类型:
     SMS: 短信验证码
     Email: 邮箱验证码
     Img: 图片验证码
 UMS:
-  UserType:
+  UserType.用户类型:
     Admin: 超级管理员
     Cleaner: 结算机构
     Maker: 交易商
@@ -116,12 +127,12 @@ UMS:
     Employee: 员工
     Developer: 开发者
     Data_Support: 数据源
-  MerchantStatus:
+  MerchantStatus.商户状态:
     Under_Review: 待审核
     First_Approval: 开户一审通过
     Fail: 审核失败
     Normal: 正常
-  UserStatus:
+  UserStatus.用户状态:
     Unopened: 未开户
     Under_Review: 已申请开户待审核
     First_Approval: 开户一审通过
@@ -130,14 +141,14 @@ UMS:
     CancelAccount: 已注销
 
 功能订阅:
-  FuncSubscriptionType:
+  FuncSubscriptionType.订阅功能类型:
     Cleaner: 结算机构
     Maker: 交易商
     Analyst: 分析师
     Developer: 开发者
     DataSupport: 数据源
 市场行情:
-  MarketType:
+  MarketType.市场类型:
     Forex: 外汇
     Spot: 商品
     Crypto: 电子货币
@@ -145,7 +156,7 @@ UMS:
     ETF: ETF
     Fund: 基金
     Indices: 指数
-  KLineTimeType:
+  KLineTimeType.k线时间类型:
     Real_Time: 实时
     One_Minute: 一分钟
     Five_Minute: 五分钟
@@ -159,28 +170,28 @@ UMS:
     One_Month: 一个月
     One_Year: 一年
 交易系统:
-  OrderType:
+  OrderType.订单类型:
     Sell: 卖出
     Buy: 买入
-  OrderStatus:
+  OrderStatus.订单状态:
     Holding: 持仓
     Close: 平仓
 资金系统:
-  PaymentType:
+  PaymentType.支付方式类型:
     Wire: 电汇
     USDT: 加密货币
     Credit_Card: 信用卡
     Apple_Pay: 苹果支付
     Google_Pay: 谷歌支付
-  CoinType:
+  CoinType.币种类型:
     USDT: usdt
     USD: usd
-  WalletType:
+  WalletType.钱包类型:
     Account: 资产钱包
     Financing: 配资钱包
     Funding: 资金钱包
     Marketing: 营销活动钱包
-  TransferType:
+  TransferType.资金交易类型:
     Withdraw: 入金
     Deposit: 出金
     Transfer_In: 转入
@@ -197,7 +208,7 @@ UMS:
     Order_Interest: 仓息
     Profit: 盈利
     Lose: 亏损
-  FundOrderStatus:
+  FundOrderStatus.资金订单状态:
     Pending: 待审核
     First_Approval: 开户一审通过
     Fail: 审核失败
@@ -205,35 +216,26 @@ UMS:
 社交系统:
 
 统计系统:
-  StaticTimePeriod:
+  StaticTimePeriod.统计周期:
     Day: 日
     Week: 周
     Month: 月
 
 客服系统:
-  AgentStatus:
+  AgentStatus.客服状态:
     Online: 在线
     Offline: 离线
     Busy: 繁忙
 营销系统:
-  MarketingActivityType:
+  MarketingActivityType.营销活动类型:
     Invite: 邀请任务
     Trade: 交易任务
-审核体系:
-  AuditStatus:
-    Pending: 待审核
-    One_Success: 一审通过
-    One_Fail: 一审失败
-    Two_Success: 二审通过
-    Two_Fail: 二审失败
-    Fail: 审核失败
-    Success: 审核通过
 配置中心:
-  SystemConfigKey:
+  SystemConfigKey.系统配置关键字:
     Common_Rate: 清算费率
     App_Download: APP下载配置
     Mortgage_rate: 抵押配置
-  MerchantConfigKey:
+  MerchantConfigKey.商户配置关键字:
     Supper_Market: 支持市场
     Margin_Call: 爆仓阈值
     Fee: 手续费
@@ -241,7 +243,7 @@ UMS:
     Interest: 仓息
     Maker_Accept_Order: 交易商撮合
     User_Accept_Order: 用户撮合
-  UserConfigKey:
+  UserConfigKey.用户配置关键字:
     Public_Email: 公开邮件
     Public_Trade_History: 公开交易历史
     Friend_Verification: 好友验证
@@ -253,7 +255,7 @@ UMS:
     Allow_Trade_Notice: 交易通知
     Allow_AD: 接收广告
 通用功能:
-  FileType:
+  FileType.文件类型:
     Image: 图片
     Video: 视频
     Audio: 音频
