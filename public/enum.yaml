@@ -1,7 +1,7 @@
 通用:
   UseStatus.使用状态:
-    Enable: 启用
     Disable: 停用
+    Enable: 启用
   Gender.性别:
     Unknown: 位置
     Male: 男
@@ -150,7 +150,7 @@ SystemApi融合:
     Float: 浮动盈亏
   AccountMessageType.账户消息类型:
     Status_Change: 账户状态更变
-    ReLogin: 重新登入
+    Re_Login: 重新登入
     Wallet_Change: 钱包金额更变
   SystemMessageType.系统消息类型:
     Register_Success: 注册成功
