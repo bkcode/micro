@@ -179,7 +179,7 @@ SystemApi融合:
     Create_Chat_Group: 创建群聊
     Apply_Chat_Group: 申请加入群聊
     Apply_Chat_Group_Success: 申请加入群聊通过
-    Apply_Chat_Group_Fail: 申请加入群聊通过
+    Apply_Chat_Group_Fail: 申请加入群聊失败
     Chat_Msg:  聊天消息
   ChatMessageType.聊天消息类型:
     Typing: 正在输入
