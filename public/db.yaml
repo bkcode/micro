@@ -6,23 +6,63 @@ SystemApi融合.finger_system:
     user_number:
       - 登入账号
       - char(10)
-    gmt_create:
-      - 创建时间
-      - datetime
     avatar:
       - 头像
       - varchar(255)
     password:
       - 密码
       - char(32)
-    last_login_ip:
-      - 最后一次登入IP
-      - varchar(16)
       - null
-    last_login_time:
-      - 最后一次登入时间
+    type:
+      - 用户类型
+      - int
+    role_id:
+      - 角色ID
+      - bigint
+      - 0
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
       - datetime
       - null
+    gmt_delete:
+      - 删除时间
+      - datetime
+      - null
+  员工角色表.role_info:
+    id:
+      - ID
+      - bigint
+    name:
+      - 角色名称
+      - varchar(120)
+    status:
+      - 状态
+      - tinyint
+    description:
+      - 简介
+      - varchar(255)
+    gmt_create:
+      - 创建时间
+      - datetime
+    gmt_update:
+      - 修改时间
+      - datetime
+    gmt_delete:
+      - 删除时间
+      - datetime
+  角色权限表.role_permission:
+    id:
+      - ID
+      - bigint
+    role_id:
+      - 角色ID
+      - bigint
+    permission_code:
+      - 权限code
+      - int(5)
 通信体系.finger_message:
   聊天室信息表.room:
     id:
@@ -144,10 +184,14 @@ UMS.finger_ums:
       - 中介商ID
       - bigint
       - 0
+    role_id:
+      - 角色ID
+      - bigint
+      - 0
     type:
       - 商户类型
       - int
-    number:
+    user_number:
       - 商户编号
       - varchar(50)
     password:
@@ -199,7 +243,7 @@ UMS.finger_ums:
     companyType:
       - 公司类型
       - int
-    desc:
+    description:
       - 簡介
       - text
       - null
@@ -256,7 +300,7 @@ UMS.finger_ums:
     status:
       - 状态
       - tinyint
-    desc:
+    description:
       - 简介
       - varchar(255)
     gmt_create:
@@ -342,7 +386,7 @@ UMS.finger_ums:
       - 背景
       - varchar(200)
       - null
-    desc:
+    description:
       - 简介
       - text
       - null
@@ -408,7 +452,7 @@ UMS.finger_ums:
       - 從事金融行業的公司名稱
       - varchar(255)
       - null
-    job_desc:
+    job_description:
       - 工作描述
       - text
       - null
@@ -464,7 +508,7 @@ UMS.finger_ums:
     user_id:
       - 用户ID
       - bigint
-    desc:
+    description:
       - 简介
       - text
     sharing_rate:
@@ -511,7 +555,7 @@ UMS.finger_ums:
     status:
       - 状态
       - tinyint
-    desc:
+    description:
       - 备注
       - varchar(255)
       - null
@@ -548,7 +592,7 @@ UMS.finger_ums:
     discount:
       - 折扣
       - varchar(8)
-    desc:
+    description:
       - 简介
       - varchar(255)
     status:
@@ -792,7 +836,7 @@ UMS.finger_ums:
       - 修改时间
       - datetime
       - null
-  kline表:
+  kline表.kline_info:
   ticker收藏表.ticker_follow:
     id:
       - ID
@@ -810,7 +854,7 @@ UMS.finger_ums:
       - 创建时间
       - datetime
 交易系统.finger_trade:
-  跟单设置表:
+  跟单设置表.follow_order_set:
     id:
       - ID
       - bigint
@@ -898,7 +942,7 @@ UMS.finger_ums:
       - 单价
       - decimal(20,8)
     snap_price:
-      -
+      - 兑换单价
       - decimal(20,8)
     is_buy:
       - 买入/卖出
@@ -1019,7 +1063,7 @@ UMS.finger_ums:
       - 修改时间
       - datetime
       - null
-  资金流水表:
+  资金流水表.wallet_record:
     id:
       - ID
       - bigint
@@ -1143,7 +1187,7 @@ UMS.finger_ums:
     status:
       - 状态
       - tinyint
-    desc:
+    description:
       - 备注
       - varchar(255)
       - null
@@ -1204,7 +1248,7 @@ UMS.finger_ums:
       - bigint
     user_id:
       - 用户ID
-      - bigint:
+      - bigint
     is_usd:
       - 是否usd
       - tinyint
@@ -1306,6 +1350,7 @@ UMS.finger_ums:
       - tinyint
     like_count:
       - 点赞量
+      - int
     gmt_create:
       - 创建时间
       - datetime
@@ -1367,7 +1412,7 @@ UMS.finger_ums:
     status:
       - 状态
       - tinyint
-    desc:
+    description:
       - 请求备注
       - varchar(255)
       - null
@@ -1620,7 +1665,7 @@ UMS.finger_ums:
     title:
       - 标题
       - varchar(48)
-    desc:
+    description:
       - 简介
       - varchar(255)
     banner:
@@ -1760,8 +1805,8 @@ UMS.finger_ums:
     value:
       - 存储值
       - text
-通用功能:
-  国家信息表:
-  城市信息表:
-  预设信息表:
-  素材信息表:
+#通用功能:
+#  国家信息表:
+#  城市信息表:
+#  预设信息表:
+#  素材信息表:
