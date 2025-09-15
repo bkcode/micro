@@ -8,14 +8,125 @@
     Female: 女
 SystemApi融合:
   AdminPermissionCode.超管权限:
-  CleanerPermissionCode.结算结构权限:
-  MakerPermissionCode.交易商权限:
-  BrokerPermissionCode.中介商权限:
-  Data_SupportPermissionCode.数据源权限:
-  DeveloperPermissionCode.开发者权限:
-  AnalystPermissionCode.分析师权限:
+    Get_Merchant_List: 获取商户列表
+    Get_Pending_Merchant_List: 获取商户待审核列表
+    Get_Merchant_Renewal_List: 获取商户续约临期列表
+    Get_Merchant_Details: 获取商户详情
+    Delete_Merchant: 删除商户
+    Send_Merchant_Reset_Password: 发送商户重置密码
+    Get_Merchant_Review_Records: 获取商户审核记录
+    Submit_Merchant_Review: 提交商户审核
+    Get_Merchant_Supported_Markets: 获取商户支持市场
+    Set_Merchant_Supported_Markets: 设置商户支持市场
+    Get_Merchant_Liquidation_Threshold: 获取商户爆仓阈值
+    Set_Merchant_Liquidation_Threshold: 设置商户爆仓阈值
+    Get_App_Download_Config: 获取APP下载配置
+    Set_App_Download_Config: 设置APP下载配置
+    Get_Subscription_Plans: 获取订阅套餐列表
+    Save_Subscription_Plan: 保存订阅套餐
+    Update_Subscription_Plan_Status: 修改订阅套餐状态
+    Get_Pending_Subscription_Records: 获取待审核订阅记录列表
+    Get_Subscription_Records: 获取订阅记录列表
+    Get_Subscription_Record_Details: 获取订阅记录详情
+    Get_Pending_Subscription_List: 获取订阅待审核列表
+    Review_Subscription_Order: 审核订阅功能订单
+  MerchantPermissionCode.商户权限:
+    Get_Home_Statistics: 获取首页统计信息
+    Get_User_List: 获取用户列表
+    Get_User_Details: 获取用户详情
+    Get_Pending_User_List: 获取用户待审核列表
+    Get_User_Review_Strategy: 获取用户审核策略
+    Submit_User_Review: 提交用户审核
+    Get_User_Account_List: 获取用户开户列表
+    Get_Merchant_Details: 获取商户详情
+    Get_Pending_Merchant_List: 获取商户待审核列表
+    Set_User_Assignment: 设置用户归属
+    Get_Merchant_List: 获取商户列表
+    Get_Fee_Record_List: 获取手续费记录列表
+    Get_Agent_Fee_Config_List: 获取中介商手续费配置列表
+    Set_Agent_Fee: 设置中介商手续费
+    Get_My_Order_List: 获取我的订单列表
+    Get_User_Open_Orders: 获取用户未平仓订单列表
+    Get_User_Closed_Orders: 获取用户已平仓列表
+    Reset_Password: 重置密码
+    Get_Subscription_Plan_List: 获取订阅套餐列表
+    Get_Subscription_Feature_Details: 获取订阅功能详情
+    Get_Subscription_Record_List: 获取订阅记录列表
+    Get_User_Review_Records: 获取用户审核记录
+    Get_Subscribed_Feature_Details: 获取已订阅功能详情
+    Activate_Subscription_Feature: 开通订阅功能
+    Get_Bank_List: 查询银行列表
+    Submit_Bind_Bank_Card: 提交绑定银行卡
+    Submit_Bind_Wallet_Address: 提交绑定电子钱包地址
+    Get_Pending_Funds_List: 获取资金待审核列表
+    Get_My_Bank_Card_Info: 获取我的银行卡信息
+    Update_My_Bank_Card_Info: 修改我的银行卡信息
+    Get_Funds_Application_Records: 获取资金申请记录
+    Get_Customer_Funds_List: 获取客户资金列表
+    Get_Funds_Review_Details: 获取资金审核详情
+    Get_Funds_Review_Records: 获取资金审核记录
+    Get_Deposit_Review_Strategy: 获取入金审核策略
+    Approve_Deposit: 入金审核通过
+    Reject_Deposit: 入金审核驳回
+    Get_Withdrawal_Review_Strategy: 获取出金审核策略
+    Approve_Withdrawal: 出金审核通过
+    Reject_Withdrawal: 出金审核驳回
+    Get_Wallet_Address_List: 获取电子钱包地址列表
+    Get_Bank_Card_List: 获取银行卡列表
+    Get_My_Funds_History: 获取我的资金历史
+    Get_My_Bank_Info: 获取我的银行信息
+    Update_My_Bank_Info: 修改我的银行信息
+    Update_My_Wallet_Address_Info: 修改我的电子钱包地址信息
+    Get_My_Wallet_Address_Info: 获取我的电子钱包地址信息
+    Get_Deposit_Details: 获取入金详情
+    Submit_Deposit_Application: 提交入金申请
+    Get_My_Available_Margin: 获取我的可用保证金
+    Submit_Withdrawal_Application: 提交出金申请
+    Get_Market_Order_List: 获取市场订单列表
+    Get_Open_Orders_List: 获取未平仓订单列表
+    Get_Market_Quotes_List: 获取市场行情列表
+    Throw_Order: 抛单
+    Cancel_Order: 取消订单
+    Get_User_Matching_Config: 获取用户撮合配置
+    Set_User_Matching_Config: 设置用户撮合配置
+    Get_Trader_Matching_Config: 获取交易商撮合配置
+    Set_Trader_Matching_Config: 设置交易商撮合配置
+    Get_Leverage_Config: 获取杠杆配置
+    Set_Leverage_Config: 设置杠杆配置
+    Get_Fee_Config: 获取手续费配置
+    Set_Fee_Config: 设置手续费配置
+    Get_Interest_Config_List: 获取仓息配置列表
+    Set_Interest_Config: 设置仓息配置
+    Get_Employee_List: 获取员工列表
+    Get_Employee_Details: 获取员工详情
+    Add_Employee: 添加员工
+    Delete_Employee: 删除员工
+    Update_Employee_Status: 修改员工状态
+    Get_Role_List: 获取角色列表
+    Get_Role_Details: 获取角色详情
+    Add_Role: 添加角色
+    Delete_Role: 删除角色
+    Update_Role_Status: 修改角色状态
+    Get_Menu_Permission_List: 获取菜单权限列表
+    Get_User_Article_List: 获取用户文章列表
+    Get_User_Article_Details: 获取用户文章列表详情
+    Delete_User_Article: 删除用户文章
+    Delete_User_Comment: 删除用户评论
+    Get_Marketing_Activity_List: 获取营销活动列表
+    Get_Marketing_Activity_Details: 获取营销活动详情
+    Add_Marketing_Activity: 新增营销活动
+    Update_Marketing_Activity: 修改营销活动
+    Update_Marketing_Activity_Status: 修改营销活动状态
+    Get_Marketing_Activity_Participation_Records: 获取营销活动参与记录
+    Get_Marketing_Activity_Participation_Stats: 获取营销活动参与统计
+    Get_Copy_Trading_List: 获取跟单列表
+    Add_Copy_Trading: 新增跟单
+    Delete_Copy_Trading: 删除跟单
+    Get_Customer_Service_Ticket_List: 获取客服工单列表
+    Get_Customer_Service_Info_List: 获取客服信息列表
+
 通信体系:
-  WebSocketActionType.ws交互动作.类型:
+  WebSocketActionType.ws交互动作类型:
     Connected: 链接成功
     Keep: 保持心跳
     Connect_Fail: 链接失败

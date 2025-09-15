@@ -573,7 +573,7 @@ UMS.finger_ums:
       - 创建时间
       - datetime
 功能订阅.finger_sub:
-  订阅套餐表.sub_info:
+  订阅套餐表.sub_plan_info:
     id:
       - ID
       - bigint
