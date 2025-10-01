@@ -1,7 +1,7 @@
 通用:
   UseStatus.使用状态:
-    Disable: 停用
     Enable: 启用
+    Disable: 停用
   Gender.性别:
     Unknown: 位置
     Male: 男
@@ -249,7 +249,7 @@ UMS:
     First_Approval: 开户一审通过
     Open_Fail: 开户失败
     Opened: 已开户
-    CancelAccount: 已注销
+    Cancel_Account: 已注销
 
 功能订阅:
   FuncSubscriptionType.订阅功能类型:

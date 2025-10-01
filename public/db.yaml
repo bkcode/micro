@@ -6,16 +6,26 @@ SystemApi融合.finger_system:
     user_number:
       - 登入账号
       - char(10)
+    name:
+      - 名称
+      - varchar(56)
     avatar:
       - 头像
       - varchar(255)
+    email:
+      - 邮箱
+      - varchar(120)
+      - null
     password:
       - 密码
-      - char(32)
+      - char(60)
       - null
     type:
       - 用户类型
       - int
+    status:
+      - 状态
+      - tinyint
     role_id:
       - 角色ID
       - bigint
@@ -196,7 +206,7 @@ UMS.finger_ums:
       - varchar(50)
     password:
       - 密码
-      - char(32)
+      - char(60)
     logo:
       - 头像/公司LOGO
       - varchar(200)
@@ -378,7 +388,7 @@ UMS.finger_ums:
       - null
     password:
       - 登入密码
-      - char(32)
+      - char(60)
     status:
       - 状态
       - tinyint
